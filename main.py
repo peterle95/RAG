@@ -71,14 +71,6 @@ def plot_tsne_coordinates(coordinates, sentence_labels, query_label):
     plt.show()
 
 
-def save_results(embeddings, similarities, tsne_coordinates, query_scores):
-    """Save NumPy arrays used by the query and visualization."""
-    np.save("embeddings.npy", embeddings)
-    np.save("cosine_similarity.npy", similarities)
-    np.save("tsne_coordinates.npy", tsne_coordinates)
-    np.save("query_scores.npy", query_scores)
-
-
 if __name__ == "__main__":
     model = BGEM3FlagModel("BAAI/bge-m3", use_fp16=True)
 
@@ -118,16 +110,5 @@ if __name__ == "__main__":
     print("\nCosine similarity ranking:")
     for sentence, score in ranking:
         print(f"{score:.4f}  {sentence}")
-
-    save_results(
-        embeddings,
-        similarities,
-        tsne_coordinates,
-        np.asarray(query_scores),
-    )
-    print(
-        "\nSaved: embeddings.npy, cosine_similarity.npy, "
-        "tsne_coordinates.npy, query_scores.npy"
-    )
 
     plot_tsne_coordinates(tsne_coordinates, sentences, query)
